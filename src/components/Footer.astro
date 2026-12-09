@@ -1,0 +1,41 @@
+---
+import { site, links } from '../data/site';
+---
+
+<footer id="contact">
+  <p class="label">(contact)</p>
+  <a class="cta" href={`mailto:${site.email}`}>let's talk<span>.</span></a>
+  <nav aria-label="Elsewhere">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+</footer>
+
+<style>
+  footer {
+    margin-top: clamp(64px, 8vw, 140px);
+    border-top: 1px solid var(--ink);
+    padding-top: 24px;
+  }
+  .label {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .cta {
+    display: block;
+    margin-top: 12px;
+    font: 800 clamp(44px, 8vw, 120px) / 0.9 var(--display);
+    letter-spacing: -0.06em;
+    text-decoration: none;
+  }
+  .cta span {
+    color: var(--accent);
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 28px;
+    font-size: 14px;
+  }
+</style>
